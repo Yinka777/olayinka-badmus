@@ -168,8 +168,8 @@ export const homeProjects: HomeProject[] = [
         },
 
         position: {
-          x: 34,
-          y: -27,
+          x: 24,
+          y: -42,
         },
 
         rotation: -3,
