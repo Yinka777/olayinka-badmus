@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import {
   AnimatePresence,
   motion,
@@ -37,7 +36,7 @@ export function HomeProjectMorph({
     projects[activeIndex];
 
   const holdDuration =
-  activeProject.holdDuration ?? 2500;
+  activeProject?.holdDuration ?? 2500;
 
   const effectiveHoldDuration = isHovering
       ? holdDuration * 1.8
@@ -67,6 +66,25 @@ export function HomeProjectMorph({
     effectiveHoldDuration,
   ]);
 
+  useEffect(() => {
+    if (!isExpanded) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsExpanded(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener(
+        "keydown",
+        handleKeyDown,
+      );
+    };
+  }, [isExpanded]);
+
   if (!activeProject) {
     return null;
   }
@@ -94,8 +112,14 @@ export function HomeProjectMorph({
         }}
         onClick={(event) => {
           event.stopPropagation();
-          setIsExpanded(true);
+          setIsExpanded((current) => !current);
         }}
+        aria-expanded={isExpanded}
+        aria-label={
+          isExpanded
+            ? `Collapse ${activeProject.title}`
+            : `Explore ${activeProject.title}`
+        }
       >
         <motion.div
           className={styles.shape}
@@ -133,7 +157,7 @@ export function HomeProjectMorph({
                 scale: 0.985,
               }}
               transition={{
-                duration: 1,
+                duration: MEDIA_FADE_DURATION,
                 ease: [
                   0.22,
                   1,

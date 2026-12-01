@@ -1,3 +1,5 @@
+import type { ProjectCategory } from "@/sanity/types";
+
 export type HomeSubproject = {
   title: string;
   href: string;
@@ -16,8 +18,8 @@ export type HomeSubproject = {
 };
 
 export type HomeProject = {
+  categoryKey: ProjectCategory;
   title: string;
-  href: string;
 
   media: {
     type: "image" | "video";
@@ -59,8 +61,8 @@ const SHAPES = {
 
 export const homeProjects: HomeProject[] = [
   {
+    categoryKey: "editorial-systems",
     title: "Editorial Systems",
-    href: "/work/sobremesa",
 
     media: {
       type: "image",
@@ -119,8 +121,8 @@ export const homeProjects: HomeProject[] = [
   },
 
   {
+    categoryKey: "motion-and-play",
     title: "Motion & Play",
-    href: "/work/project-two",
 
     media: {
       type: "video",
@@ -194,8 +196,8 @@ export const homeProjects: HomeProject[] = [
   },
 
   {
+    categoryKey: "brand-and-identity",
     title: "Brand & Identity",
-    href: "/work/brand-project",
 
     media: {
       type: "image",
@@ -270,8 +272,8 @@ export const homeProjects: HomeProject[] = [
   },
 
   {
+    categoryKey: "spatial-experiences",
     title: "Spatial Experiences",
-    href: "/work/spatial-project",
 
     media: {
       type: "image",

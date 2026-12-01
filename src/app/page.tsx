@@ -1,8 +1,10 @@
 import { HomeIdentity } from "@/features/home/components/HomeIdentity";
 import { HomeProjectMorph } from "@/features/home/components/HomeProjectMorph";
+import { getHomeProjects } from "@/features/home/data/getHomeProjects";
 import { homeProjects } from "@/features/home/data/homeProjects";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const projects = await getHomeProjects();
   return (
     <main>
       <section
@@ -17,7 +19,7 @@ export default function HomePage() {
       >
         <HomeIdentity />
 
-        <HomeProjectMorph projects={homeProjects} />
+        <HomeProjectMorph projects={projects} />
       </section>
     </main>
   );

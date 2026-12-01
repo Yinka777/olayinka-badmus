@@ -285,6 +285,79 @@
   object-fit: cover;
 }
 
+/* -----------------------------
+   SECONDARY IMAGE LIGHTBOX
+------------------------------ */
+
+.secondaryLightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+
+  display: grid;
+  place-items: center;
+
+  background: rgba(156, 157, 164, 0.97);
+
+  cursor: zoom-out;
+  overscroll-behavior: contain;
+}
+
+.secondaryLightboxImage {
+  position: relative;
+
+  width: 90vw;
+  height: 88svh;
+
+  cursor: default;
+}
+
+.secondaryLightboxMedia {
+  object-fit: contain;
+}
+
+.secondaryLightboxClose {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  z-index: 2;
+
+  padding: 0;
+
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+
+  font: inherit;
+  font-size: 0.75rem;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+.secondaryLightboxClose:hover {
+  opacity: 0.6;
+}
+
+.secondaryLightboxClose:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 0.25rem;
+}
+
+@media (max-width: 700px) {
+  .secondaryLightboxImage {
+    width: 94vw;
+    height: 85svh;
+  }
+
+  .secondaryLightboxClose {
+    top: 1rem;
+    right: 1rem;
+  }
+}
+
 .secondaryExpand {
   position: relative;
 
@@ -344,6 +417,43 @@
 /* -----------------------------
    SECONDARY TEXT
 ------------------------------ */
+
+.portableText {
+  width: 100%;
+  min-width: 0;
+}
+
+.portableText > :first-child {
+  margin-top: 0;
+}
+
+.portableText > :last-child {
+  margin-bottom: 0;
+}
+
+.portableText em {
+  font-style: italic;
+}
+
+.portableText strong {
+  font-weight: 600;
+}
+
+.portableText a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.portableText ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+}
+
+.portableText ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+}
 
 .secondaryText {
   width: 100%;
