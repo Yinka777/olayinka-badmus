@@ -199,3 +199,67 @@ export const PROJECT_TEMPLATE_QUERY = defineQuery(`
     template
   }
 `);
+
+export const SITE_SETTINGS_QUERY = defineQuery(`
+  *[
+    _type == "siteSettings" &&
+    _id == "siteSettings"
+  ][0] {
+    name,
+    role,
+    location,
+    nameMeaning,
+
+    biography,
+    enquiries,
+
+    email,
+    "socialLinks": coalesce(socialLinks, []),
+
+    siteTitle,
+    siteDescription,
+
+    socialImage {
+      "src": asset->url,
+      "alt": coalesce(alt, "")
+    },
+
+    "featuredMedia": [
+      {
+        "categoryKey": "editorial-systems",
+        "media": editorialMedia[0]
+      },
+      {
+        "categoryKey": "motion-and-play",
+        "media": motionMedia[0]
+      },
+      {
+        "categoryKey": "brand-and-identity",
+        "media": brandMedia[0]
+      },
+      {
+        "categoryKey": "spatial-experiences",
+        "media": spatialMedia[0]
+      }
+    ][] {
+      categoryKey,
+
+      media {
+        _type == "projectImage" => {
+          "type": "image",
+          "src": asset->url,
+          "alt": coalesce(alt, "")
+        },
+
+        _type == "carouselVideo" => {
+          "type": "video",
+          "src": video.asset->url,
+
+          defined(poster.asset->url) => {
+            "poster": poster.asset->url
+          }
+        }
+      }
+    }
+  }
+`);

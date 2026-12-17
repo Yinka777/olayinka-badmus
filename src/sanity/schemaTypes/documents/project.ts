@@ -144,6 +144,17 @@ export const project = defineType({
 
       hidden: ({ document }) =>
         document?.template !== "one",
+
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          if (context.document?.template !== "one") {
+            return true;
+          }
+
+          return value?.asset?._ref
+            ? true
+            : "Template One requires a hero image.";
+        }),
     }),
 
     defineField({
@@ -212,6 +223,17 @@ export const project = defineType({
 
       hidden: ({ document }) =>
         document?.template !== "one",
+
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          if (context.document?.template !== "one") {
+            return true;
+          }
+
+          return value && value.length > 0
+            ? true
+            : "Template One requires at least one project section.";
+        }),
     }),
     // -------------------------
     // TEMPLATE TWO — CAROUSEL

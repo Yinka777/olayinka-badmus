@@ -14,7 +14,44 @@ import type {
   MuseumSize,
 } from "@/features/projects/components/ProjectMuseumGallery";
 
+import type { PortableTextBlock } from "@portabletext/types";
+
+import type {
+  HomeProject,
+} from "@/features/home/data/homeProjects";
+
 type ProjectImage = ProjectItem["thumbnail"];
+
+export type SiteSettings = {
+  name: string;
+  role: string | null;
+  location: string | null;
+  nameMeaning: string | null;
+
+  biography: PortableTextBlock[] | null;
+  enquiries: PortableTextBlock[] | null;
+
+  email: string | null;
+
+  socialLinks: {
+    _key: string;
+    label: string;
+    url: string;
+  }[];
+
+  siteTitle: string | null;
+  siteDescription: string | null;
+
+  socialImage: {
+    src: string | null;
+    alt: string;
+  } | null;
+
+  featuredMedia: {
+    categoryKey: ProjectCategory;
+    media: HomeProject["media"] | null;
+  }[];
+};
 
 export type SanityTemplateOneProject = {
   _id: string;

@@ -4,22 +4,36 @@ import {
   TransitionLink,
 } from "@/components/transitions/TransitionLink";
 
-export function HomeIdentity() {
+type HomeIdentityProps = {
+  name: string;
+  role?: string | null;
+  location?: string | null;
+};
+
+export function HomeIdentity({
+  name,
+  role,
+  location,
+}: HomeIdentityProps) {
   return (
     <aside className={styles.identity}>
       <TransitionLink href="/about">
         <h1 className={styles.name}>
-          Yinka Badmus
+          {name}
         </h1>
       </TransitionLink>
 
-      <p className={styles.role}>
-        Designer / Creative Director
-      </p>
+      {role && (
+        <p className={styles.role}>
+          {role}
+        </p>
+      )}
 
-      <p className={styles.location}>
-        Toronto
-      </p>
+      {location && (
+        <p className={styles.location}>
+          {location}
+        </p>
+      )}
     </aside>
   );
 }

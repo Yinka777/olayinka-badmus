@@ -32,16 +32,6 @@ type SecondaryTextSlide = {
   type: "text";
 
   title?: string;
-
-  /*
-   * A string preserves deliberate
-   * line breaks for poetry.
-   *
-   * An array renders as paragraphs
-   * for essays/articles.
-   */
-  content: string | string[];
-
   caption?: string;
 
   variant?:

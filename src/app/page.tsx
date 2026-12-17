@@ -1,10 +1,11 @@
 import { HomeIdentity } from "@/features/home/components/HomeIdentity";
 import { HomeProjectMorph } from "@/features/home/components/HomeProjectMorph";
 import { getHomeProjects } from "@/features/home/data/getHomeProjects";
-import { homeProjects } from "@/features/home/data/homeProjects";
+import { getSiteSettings } from "@/sanity/lib/getSiteSettings";
 
 export default async function HomePage() {
-  const projects = await getHomeProjects();
+  const settings = await getSiteSettings();
+  const projects = await getHomeProjects(settings);
   return (
     <main>
       <section
@@ -17,7 +18,14 @@ export default async function HomePage() {
           marginInline: "auto",
         }}
       >
-        <HomeIdentity />
+        <HomeIdentity
+          name={settings?.name ?? "Yinka Badmus"}
+          role={
+            settings?.role ??
+            "Designer / Creative Director"
+          }
+          location={settings?.location ?? "Toronto"}
+        />
 
         <HomeProjectMorph projects={projects} />
       </section>

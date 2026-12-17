@@ -86,22 +86,6 @@ export const homeProjects: HomeProject[] = [
 
     subprojects: [
       {
-        title: "Sobremesa",
-        href: "/work/sobremesa",
-
-        image: {
-          src: "/images/home/sobremesa-thumb.jpg",
-          alt: "Sobremesa",
-        },
-
-        position: {
-          x: -44,
-          y: -27,
-        },
-
-        rotation: -6,
-      },
-      {
         title: "Poetry",
         href: "/work/poetry",
 
@@ -235,22 +219,6 @@ export const homeProjects: HomeProject[] = [
         },
 
         rotation: -1,
-      },
-      {
-        title: "Photography",
-        href: "/work/photography",
-
-        image: {
-          src: "/images/home/photography-thumb.webp",
-          alt: "Photography",
-        },
-
-        position: {
-          x: -27,
-          y: 0,
-        },
-
-        rotation: 2,
       },
       {
         title: "Art Direction & Production Design",

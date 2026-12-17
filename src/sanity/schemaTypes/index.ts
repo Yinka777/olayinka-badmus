@@ -9,12 +9,16 @@ import { textSlide } from "./objects/textSlide";
 import { projectSection } from "./objects/projectSection";
 import { carouselVideo } from "./objects/carouselVideo";
 import { galleryImage } from "./objects/galleryImage";
+import { siteSettings } from "./documents/siteSettings";
+import { categoryMedia } from "./objects/categoryMedia";
 
 export const schema: {
   types: SchemaTypeDefinition[];
 } = {
   types: [
     project,
+    siteSettings,
+
     projectImage,
     richText,
     imageSlide,
@@ -22,5 +26,6 @@ export const schema: {
     projectSection,
     carouselVideo,
     galleryImage,
+    categoryMedia,
   ],
 };
