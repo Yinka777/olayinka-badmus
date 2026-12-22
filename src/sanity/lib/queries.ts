@@ -74,7 +74,19 @@ export const TEMPLATE_ONE_PROJECT_QUERY = defineQuery(`
               "display": coalesce(display, "contain"),
 
               "width": image.asset->metadata.dimensions.width,
-              "height": image.asset->metadata.dimensions.height
+              "height": image.asset->metadata.dimensions.height,
+
+              "editorialAlign": coalesce(editorialAlign, "left"),
+              "editorialText": coalesce(editorialText, ""),
+
+              defined(secondImage.asset->url) => {
+                "secondImage": {
+                  "src": secondImage.asset->url,
+                  "alt": coalesce(secondImage.alt, ""),
+                  "caption": secondImage.caption,
+                  "objectPosition": secondImage.objectPosition
+                }
+              }
             },
 
             _type == "textSlide" => {

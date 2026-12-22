@@ -23,10 +23,68 @@ export const imageSlide = defineType({
           { title: "Contain", value: "contain" },
           { title: "Cover", value: "cover" },
           { title: "Scrollable", value: "scroll" },
+          { title: "Editorial", value: "editorial" },
+          { title: "Diptych", value: "diptych" },
         ],
 
         layout: "radio",
       },
+    }),
+
+    defineField({
+      name: "editorialAlign",
+      title: "Image Alignment",
+      type: "string",
+      initialValue: "left",
+
+      hidden: ({ parent }) =>
+        parent?.display !== "editorial",
+
+      options: {
+        list: [
+          { title: "Left", value: "left" },
+          { title: "Right", value: "right" },
+        ],
+        layout: "radio",
+      },
+    }),
+
+    defineField({
+      name: "editorialText",
+      title: "Editorial Text",
+      type: "text",
+      rows: 3,
+
+      description:
+        "Optional text displayed alongside the image.",
+
+      hidden: ({ parent }) =>
+        parent?.display !== "editorial",
+    }),
+
+    defineField({
+      name: "secondImage",
+      title: "Second Image",
+      type: "projectImage",
+
+      hidden: ({ parent }) =>
+        parent?.display !== "diptych",
+
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          const parent = context.parent as {
+            display?: string;
+          } | undefined;
+
+          if (
+            parent?.display === "diptych" &&
+            !value?.asset?._ref
+          ) {
+            return "A diptych requires a second image.";
+          }
+
+          return true;
+        }),
     }),
   ],
 

@@ -13,19 +13,18 @@ type ProjectImage = {
   objectPosition?: string;
 };
 
-type SecondaryImageSlide = {
+type SecondaryImageSlide = ProjectImage & {
   type: "image";
 
-  src: string;
-  alt: string;
-
-  caption?: string;
-  objectPosition?: string;
-
-  display?: "contain" | "cover" | "scroll";
+  display?: "contain" | "cover" | "scroll" | "editorial" | "diptych";
 
   width?: number;
   height?: number;
+
+  editorialAlign?: "left" | "right";
+  editorialText?: string;
+
+  secondImage?: ProjectImage;
 };
 
 type SecondaryTextSlide = {
@@ -72,6 +71,39 @@ type ProjectBodyTemplateOneProps = {
   items: ProjectItem[];
 };
 
+type SecondaryLayoutImageProps = {
+  image: ProjectImage;
+  position?: string;
+  onOpen: (image: ProjectImage) => void;
+};
+
+function SecondaryLayoutImage({
+  image,
+  position = "center",
+  onOpen,
+}: SecondaryLayoutImageProps) {
+  return (
+    <button
+      type="button"
+      className={styles.secondaryLayoutImage}
+      onClick={() => onOpen(image)}
+      aria-label={`Enlarge ${image.alt || "image"}`}
+    >
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes="(max-width: 900px) 45vw, 30vw"
+        className={styles.secondaryImageContain}
+        style={{
+          objectPosition:
+            image.objectPosition ?? position,
+        }}
+      />
+    </button>
+  );
+}
+
 export function ProjectBodyTemplateOne({
   title,
   year,
@@ -91,7 +123,7 @@ export function ProjectBodyTemplateOne({
   const [
     expandedSecondaryImage,
     setExpandedSecondaryImage,
-  ] = useState<SecondaryImageSlide | null>(
+  ] = useState<ProjectImage | null>(
     null,
   );
 
@@ -287,9 +319,39 @@ export function ProjectBodyTemplateOne({
                   styles.secondaryContent
                 }
               >
-                {secondarySlide.type ===
-                "image" ? (
-                  secondarySlide.display === "scroll" ? (
+                {secondarySlide.type === "image" ? (
+                  secondarySlide.display === "editorial" ? (
+                    <div
+                      className={styles.secondaryEditorial}
+                      data-align={secondarySlide.editorialAlign ?? "left"}
+                    >
+                      <SecondaryLayoutImage
+                        image={secondarySlide}
+                        onOpen={setExpandedSecondaryImage}
+                      />
+
+                      {secondarySlide.editorialText && (
+                        <div className={styles.secondaryEditorialText}>
+                          <p>{secondarySlide.editorialText}</p>
+                        </div>
+                      )}
+                    </div>
+                  ) : secondarySlide.display === "diptych" &&
+                      secondarySlide.secondImage ? (
+                    <div className={styles.secondaryDiptych}>
+                      <SecondaryLayoutImage
+                        image={secondarySlide}
+                        position="right center"
+                        onOpen={setExpandedSecondaryImage}
+                      />
+
+                      <SecondaryLayoutImage
+                        image={secondarySlide.secondImage}
+                        position="left center"
+                        onOpen={setExpandedSecondaryImage}
+                      />
+                    </div>
+                  ) : secondarySlide.display === "scroll" ? (
                     <button
                       type="button"
                       className={styles.secondaryScrollExpand}
