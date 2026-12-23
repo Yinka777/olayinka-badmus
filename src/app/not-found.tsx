@@ -35,7 +35,7 @@ export default function NotFound() {
             ← Return home
           </Link>
 
-          <Link href="/index">
+          <Link href="/archive">
             Explore index →
           </Link>
         </div>

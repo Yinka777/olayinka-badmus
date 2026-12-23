@@ -131,7 +131,7 @@ export function SiteNavigation({
             Contact
           </a>
 
-          <TransitionLink href="/index">
+          <TransitionLink href="/archive">
             Index
           </TransitionLink>
         </nav>

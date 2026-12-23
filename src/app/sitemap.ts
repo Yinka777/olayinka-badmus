@@ -27,7 +27,7 @@ export default async function sitemap():
       url: `${SITE_CONFIG.url}/about`,
     },
     {
-      url: `${SITE_CONFIG.url}/index`,
+      url: `${SITE_CONFIG.url}/archive`,
     },
   ];
 
