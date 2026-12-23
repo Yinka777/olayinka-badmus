@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { fontVariables } from "./typography";
 import { PageTransitionProvider } from "@/components/transitions/PageTransitionProvider";
 import { SiteNavigation } from "@/components/navigation/SiteNavigation";
 
@@ -25,10 +26,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className={fontVariables}>
       <body className="min-h-full flex flex-col">
         <PageTransitionProvider>
           <SiteNavigation
