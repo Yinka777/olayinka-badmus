@@ -1,3 +1,5 @@
+import type { ProjectCategory } from "@/sanity/types";
+
 export type HomeSubproject = {
   title: string;
   href: string;
@@ -16,8 +18,8 @@ export type HomeSubproject = {
 };
 
 export type HomeProject = {
+  categoryKey: ProjectCategory;
   title: string;
-  href: string;
 
   media: {
     type: "image" | "video";
@@ -59,8 +61,8 @@ const SHAPES = {
 
 export const homeProjects: HomeProject[] = [
   {
+    categoryKey: "editorial-systems",
     title: "Editorial Systems",
-    href: "/work/sobremesa",
 
     media: {
       type: "image",
@@ -84,22 +86,6 @@ export const homeProjects: HomeProject[] = [
 
     subprojects: [
       {
-        title: "Sobremesa",
-        href: "/work/sobremesa",
-
-        image: {
-          src: "/images/home/sobremesa-thumb.jpg",
-          alt: "Sobremesa",
-        },
-
-        position: {
-          x: -44,
-          y: -27,
-        },
-
-        rotation: -6,
-      },
-      {
         title: "Poetry",
         href: "/work/poetry",
 
@@ -119,8 +105,8 @@ export const homeProjects: HomeProject[] = [
   },
 
   {
+    categoryKey: "motion-and-play",
     title: "Motion & Play",
-    href: "/work/project-two",
 
     media: {
       type: "video",
@@ -194,8 +180,8 @@ export const homeProjects: HomeProject[] = [
   },
 
   {
+    categoryKey: "brand-and-identity",
     title: "Brand & Identity",
-    href: "/work/brand-project",
 
     media: {
       type: "image",
@@ -235,22 +221,6 @@ export const homeProjects: HomeProject[] = [
         rotation: -1,
       },
       {
-        title: "Photography",
-        href: "/work/photography",
-
-        image: {
-          src: "/images/home/photography-thumb.webp",
-          alt: "Photography",
-        },
-
-        position: {
-          x: -27,
-          y: 0,
-        },
-
-        rotation: 2,
-      },
-      {
         title: "Art Direction & Production Design",
         href: "/work/art-direction",
 
@@ -270,8 +240,8 @@ export const homeProjects: HomeProject[] = [
   },
 
   {
+    categoryKey: "spatial-experiences",
     title: "Spatial Experiences",
-    href: "/work/spatial-project",
 
     media: {
       type: "image",

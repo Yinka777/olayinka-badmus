@@ -24,10 +24,6 @@
   cursor: pointer;
 }
 
-.projectLabel {
-  pointer-events: none;
-}
-
 .explodedLayer {
   position: absolute;
   inset: 0;
@@ -52,6 +48,21 @@
 
   color: inherit;
   text-decoration: none;
+}
+
+.subprojectLink:hover .subprojectImageMedia,
+.subprojectLink:focus-visible .subprojectImageMedia {
+  opacity: 0;
+}
+
+.subprojectLink:hover .subprojectTitle,
+.subprojectLink:focus-visible .subprojectTitle {
+  opacity: 1;
+}
+
+.subprojectLink:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
 }
 
 .subprojectImage {

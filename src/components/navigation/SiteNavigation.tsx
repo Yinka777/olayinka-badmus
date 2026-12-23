@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import {
@@ -10,10 +9,6 @@ import {
 } from "react";
 
 import { TransitionLink } from "@/components/transitions/TransitionLink";
-
-import {
-  homeProjects,
-} from "@/features/home/data/homeProjects";
 
 import styles from "./SiteNavigation.module.css";
 
@@ -38,9 +33,12 @@ export function SiteNavigation({
     pathname === "/about" ||
     pathname.startsWith("/about/");
 
-  useEffect(() => {
+  const [previousPathname, setPreviousPathname] = useState(pathname);
+
+  if (pathname !== previousPathname) {
+    setPreviousPathname(pathname);
     setIsOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     function handlePointerDown(

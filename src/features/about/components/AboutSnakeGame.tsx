@@ -5,6 +5,7 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 
 import styles from "./AboutSnakeGame.module.css";
@@ -23,6 +24,30 @@ const CELL_SIZE = 18;
 const GAME_SPEED = 110;
 
 const INITIAL_LENGTH = 5;
+
+const TOUCH_QUERY = "(hover: none), (pointer: coarse)";
+
+/* -----------------------------
+   TOUCH DEVICE DETECTION
+------------------------------ */
+
+function subscribeToTouchDevice(callback: () => void) {
+  const mediaQuery = window.matchMedia(TOUCH_QUERY);
+
+  mediaQuery.addEventListener("change", callback);
+
+  return () => {
+    mediaQuery.removeEventListener("change", callback);
+  };
+}
+
+function getTouchDeviceSnapshot() {
+  return window.matchMedia(TOUCH_QUERY).matches;
+}
+
+function getTouchDeviceServerSnapshot() {
+  return false;
+}
 
 export function AboutSnakeGame() {
   const canvasRef =
@@ -59,8 +84,11 @@ export function AboutSnakeGame() {
     null,
   );
 
-  const [isTouchDevice, setIsTouchDevice] =
-    useState(false);
+  const isTouchDevice = useSyncExternalStore(
+    subscribeToTouchDevice,
+    getTouchDeviceSnapshot,
+    getTouchDeviceServerSnapshot,
+  );
 
   const [status, setStatus] =
     useState<
@@ -534,6 +562,8 @@ export function AboutSnakeGame() {
     }
 
     function resize() {
+      if (!container || !canvas) return;
+
       const rect =
         container.getBoundingClientRect();
 
@@ -603,13 +633,6 @@ export function AboutSnakeGame() {
   /* -----------------------------
      KEYBOARD CONTROLS
   ------------------------------ */
-  useEffect(() => {
-    setIsTouchDevice(
-      window.matchMedia(
-        "(hover: none), (pointer: coarse)",
-      ).matches,
-    );
-  }, []);
 
   useEffect(() => {
     function handleKeyDown(
@@ -760,12 +783,16 @@ export function AboutSnakeGame() {
           </button>
         )}
 
-        {status ===
-          "gameover" && (
-          <span>
-            Game over — space to
-            restart
-          </span>
+        {status === "gameover" && (
+          <button
+            type="button"
+            className={styles.startButton}
+            onClick={startGame}
+          >
+            {isTouchDevice
+              ? "Game over — tap to restart"
+              : "Game over — space to restart"}
+          </button>
         )}
       </div>
     </div>

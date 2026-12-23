@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import styles from "./ProjectBodyTemplateOne.module.css";
+import { PortableText } from "@portabletext/react";
+import type { PortableTextBlock } from "@portabletext/types";
 
 type ProjectImage = {
   src: string;
@@ -11,39 +13,40 @@ type ProjectImage = {
   objectPosition?: string;
 };
 
-type SecondaryImageSlide = {
+type SecondaryImageSlide = ProjectImage & {
   type: "image";
 
-  src: string;
-  alt: string;
+  display?: "contain" | "cover" | "scroll" | "editorial" | "diptych";
 
-  caption?: string;
-  objectPosition?: string;
+  width?: number;
+  height?: number;
 
-  display?: "contain" | "cover" | "scroll";
+  editorialAlign?: "left" | "right";
+  editorialText?: string;
+
+  secondImage?: ProjectImage;
 };
 
 type SecondaryTextSlide = {
   type: "text";
 
   title?: string;
-
-  /*
-   * A string preserves deliberate
-   * line breaks for poetry.
-   *
-   * An array renders as paragraphs
-   * for essays/articles.
-   */
-  content: string | string[];
-
   caption?: string;
 
   variant?:
     | "excerpt"
     | "poem"
     | "article";
-};
+} & (
+  | {
+      content: string | string[];
+      portableText?: never;
+    }
+  | {
+      portableText: PortableTextBlock[];
+      content?: never;
+    }
+);
 
 export type SecondarySlide =
   | SecondaryImageSlide
@@ -68,6 +71,39 @@ type ProjectBodyTemplateOneProps = {
   items: ProjectItem[];
 };
 
+type SecondaryLayoutImageProps = {
+  image: ProjectImage;
+  position?: string;
+  onOpen: (image: ProjectImage) => void;
+};
+
+function SecondaryLayoutImage({
+  image,
+  position = "center",
+  onOpen,
+}: SecondaryLayoutImageProps) {
+  return (
+    <button
+      type="button"
+      className={styles.secondaryLayoutImage}
+      onClick={() => onOpen(image)}
+      aria-label={`Enlarge ${image.alt || "image"}`}
+    >
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes="(max-width: 900px) 45vw, 30vw"
+        className={styles.secondaryImageContain}
+        style={{
+          objectPosition:
+            image.objectPosition ?? position,
+        }}
+      />
+    </button>
+  );
+}
+
 export function ProjectBodyTemplateOne({
   title,
   year,
@@ -87,7 +123,7 @@ export function ProjectBodyTemplateOne({
   const [
     expandedSecondaryImage,
     setExpandedSecondaryImage,
-  ] = useState<SecondaryImageSlide | null>(
+  ] = useState<ProjectImage | null>(
     null,
   );
 
@@ -283,9 +319,39 @@ export function ProjectBodyTemplateOne({
                   styles.secondaryContent
                 }
               >
-                {secondarySlide.type ===
-                "image" ? (
-                  secondarySlide.display === "scroll" ? (
+                {secondarySlide.type === "image" ? (
+                  secondarySlide.display === "editorial" ? (
+                    <div
+                      className={styles.secondaryEditorial}
+                      data-align={secondarySlide.editorialAlign ?? "left"}
+                    >
+                      <SecondaryLayoutImage
+                        image={secondarySlide}
+                        onOpen={setExpandedSecondaryImage}
+                      />
+
+                      {secondarySlide.editorialText && (
+                        <div className={styles.secondaryEditorialText}>
+                          <p>{secondarySlide.editorialText}</p>
+                        </div>
+                      )}
+                    </div>
+                  ) : secondarySlide.display === "diptych" &&
+                      secondarySlide.secondImage ? (
+                    <div className={styles.secondaryDiptych}>
+                      <SecondaryLayoutImage
+                        image={secondarySlide}
+                        position="right center"
+                        onOpen={setExpandedSecondaryImage}
+                      />
+
+                      <SecondaryLayoutImage
+                        image={secondarySlide.secondImage}
+                        position="left center"
+                        onOpen={setExpandedSecondaryImage}
+                      />
+                    </div>
+                  ) : secondarySlide.display === "scroll" ? (
                     <button
                       type="button"
                       className={styles.secondaryScrollExpand}
@@ -304,8 +370,8 @@ export function ProjectBodyTemplateOne({
                         <Image
                           src={secondarySlide.src}
                           alt={secondarySlide.alt}
-                          width={1600}
-                          height={2200}
+                          width={secondarySlide.width ?? 1600}
+                          height={secondarySlide.height ?? 2200}
                           sizes="60vw"
                           className={
                             styles.secondaryScrollImage
@@ -354,35 +420,26 @@ export function ProjectBodyTemplateOne({
                     `}
                   >
                     {secondarySlide.title && (
-                      <h3>
-                        {
-                          secondarySlide.title
-                        }
-                      </h3>
+                      <h3>{secondarySlide.title}</h3>
                     )}
 
-                    {Array.isArray(
-                      secondarySlide.content,
-                    ) ? (
+                    {secondarySlide.portableText !== undefined ? (
+                      <div className={styles.portableText}>
+                        <PortableText
+                          value={secondarySlide.portableText}
+                        />
+                      </div>
+                    ) : Array.isArray(secondarySlide.content) ? (
                       secondarySlide.content.map(
-                        (
-                          paragraph,
-                          index,
-                        ) => (
+                        (paragraph, index) => (
                           <p key={index}>
                             {paragraph}
                           </p>
-                        ),
+                        )
                       )
                     ) : (
-                      <p
-                        className={
-                          styles.textWithBreaks
-                        }
-                      >
-                        {
-                          secondarySlide.content
-                        }
+                      <p className={styles.textWithBreaks}>
+                        {secondarySlide.content}
                       </p>
                     )}
                   </div>
@@ -451,6 +508,45 @@ export function ProjectBodyTemplateOne({
           )}
         </div>
       </div>
+
+      {expandedSecondaryImage && (
+        <div
+          className={styles.secondaryLightbox}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Enlarged project image"
+          onClick={() =>
+            setExpandedSecondaryImage(null)
+          }
+        >
+          <button
+            type="button"
+            className={styles.secondaryLightboxClose}
+            onClick={(event) => {
+              event.stopPropagation();
+              setExpandedSecondaryImage(null);
+            }}
+            aria-label="Close enlarged image"
+          >
+            Close ×
+          </button>
+
+          <div
+            className={styles.secondaryLightboxImage}
+            onClick={(event) =>
+              event.stopPropagation()
+            }
+          >
+            <Image
+              src={expandedSecondaryImage.src}
+              alt={expandedSecondaryImage.alt}
+              fill
+              sizes="95vw"
+              className={styles.secondaryLightboxMedia}
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

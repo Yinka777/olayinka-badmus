@@ -44,6 +44,7 @@
 .heading h2 {
   margin: 0;
 
+  font-family: var(--font-display);
   font-size: clamp(2.5rem, 4vw, 5rem);
   font-weight: 400;
   line-height: 0.9;
@@ -275,6 +276,9 @@
 
   width: 100%;
   height: 100%;
+
+  min-width: 0;
+  min-height: 0;
 }
 
 .secondaryImageContain {
@@ -283,6 +287,172 @@
 
 .secondaryImageCover {
   object-fit: cover;
+}
+
+.secondaryLayoutImage {
+  position: relative;
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: transparent;
+
+  cursor: zoom-in;
+}
+
+.secondaryLayoutImage:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.secondaryEditorial {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 0.8fr);
+
+  grid-template-rows: minmax(0, 1fr);
+
+  gap: clamp(1rem, 3vw, 3rem);
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.secondaryEditorialText {
+  align-self: end;
+
+  max-height: 100%;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.secondaryEditorialText p {
+  max-width: 18rem;
+  margin: 0;
+
+  font-size: clamp(0.75rem, 1vw, 1rem);
+  line-height: 1.45;
+}
+
+.secondaryEditorial[data-align="right"] {
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.2fr);
+}
+
+.secondaryEditorial[data-align="right"]
+.secondaryLayoutImage {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.secondaryEditorial[data-align="right"]
+.secondaryEditorialText {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.secondaryDiptych {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  grid-template-rows: minmax(0, 1fr);
+
+  gap: clamp(0.5rem, 1.5vw, 1.5rem);
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  padding: clamp(0.5rem, 1.5vw, 1.5rem);
+  box-sizing: border-box;
+}
+
+/* -----------------------------
+   SECONDARY IMAGE LIGHTBOX
+------------------------------ */
+
+.secondaryLightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+
+  display: grid;
+  place-items: center;
+
+  background: rgba(156, 157, 164, 0.97);
+
+  cursor: zoom-out;
+  overscroll-behavior: contain;
+}
+
+.secondaryLightboxImage {
+  position: relative;
+
+  width: 90vw;
+  height: 88svh;
+
+  cursor: default;
+}
+
+.secondaryLightboxMedia {
+  object-fit: contain;
+}
+
+.secondaryLightboxClose {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  z-index: 2;
+
+  padding: 0;
+
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+
+  font: inherit;
+  font-size: 0.75rem;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+.secondaryLightboxClose:hover {
+  opacity: 0.6;
+}
+
+.secondaryLightboxClose:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 0.25rem;
+}
+
+@media (max-width: 700px) {
+  .secondaryLightboxImage {
+    width: 94vw;
+    height: 85svh;
+  }
+
+  .secondaryLightboxClose {
+    top: 1rem;
+    right: 1rem;
+  }
 }
 
 .secondaryExpand {
@@ -345,6 +515,43 @@
    SECONDARY TEXT
 ------------------------------ */
 
+.portableText {
+  width: 100%;
+  min-width: 0;
+}
+
+.portableText > :first-child {
+  margin-top: 0;
+}
+
+.portableText > :last-child {
+  margin-bottom: 0;
+}
+
+.portableText em {
+  font-style: italic;
+}
+
+.portableText strong {
+  font-weight: 600;
+}
+
+.portableText a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.portableText ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+}
+
+.portableText ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+}
+
 .secondaryText {
   width: 100%;
   height: 100%;
@@ -406,24 +613,40 @@
 .secondaryText_poem {
   display: flex;
   flex-direction: column;
-
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
+}
+
+.secondaryText_poem > * {
+  flex-shrink: 0;
+}
+
+.secondaryText_poem > :first-child {
+  margin-block-start: auto;
+}
+
+.secondaryText_poem > :last-child {
+  margin-block-end: auto;
 }
 
 .secondaryText_poem p {
   max-width: 36rem;
 
-  margin: 0 auto;
+  margin: 0 auto 1em;
 
-  font-size:
-    clamp(
-      1.2rem,
-      1.8vw,
-      2rem
-    );
+  font-size: clamp(
+    1.2rem,
+    1.8vw,
+    2rem
+  );
 
   line-height: 1.55;
+
+  white-space: pre-wrap;
+}
+
+.secondaryText_poem .portableText > :last-child {
+  margin-bottom: 0;
 }
 
 .textWithBreaks {
@@ -597,5 +820,19 @@
 
   .secondaryMedia {
     aspect-ratio: 4 / 5;
+  }
+
+  .secondaryEditorial {
+    gap: 0.75rem;
+    padding: 0.5rem;
+  }
+
+  .secondaryEditorialText p {
+    font-size: 0.75rem;
+  }
+
+  .secondaryDiptych {
+    gap: 0.5rem;
+    padding: 0;
   }
 }

@@ -1,17 +1,25 @@
-import Link from "next/link";
-
-import { homeProjects } from "@/features/home/data/homeProjects";
-
 import styles from "./Index.module.css";
 import { TransitionLink } from "@/components/transitions/TransitionLink";
+import { getHomeProjects } from "@/features/home/data/getHomeProjects";
+import { getPageMetadata } from "@/lib/metadata";
 
-export default function IndexPage() {
+export async function generateMetadata() {
+  return getPageMetadata({
+    title: "Index",
+    path: "/index",
+    description:
+      "An archive of selected projects and creative explorations by Olayinka Badmus.",
+  });
+}
+
+export default async function IndexPage() {
+  const projects = await getHomeProjects();
   return (
     <main className={styles.page}>
       <div className={styles.index}>
-        {homeProjects.map((category) => (
+        {projects.map((category) => (
           <section
-            key={category.title}
+            key={category.categoryKey}
             className={styles.category}
           >
             <h1 className={styles.categoryTitle}>

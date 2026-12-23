@@ -50,7 +50,7 @@ type CarouselItemProps = {
   isCarouselReady: boolean;
   onSelect: (index: number) => void;
   onOpen: (index: number) => void;
-  didPan: React.RefObject<boolean>;
+  didPanRef: React.RefObject<boolean>;
 };
 
 function CarouselItem({
@@ -62,7 +62,7 @@ function CarouselItem({
   isCarouselReady,
   onSelect,
   onOpen,
-  didPan,
+  didPanRef,
 }: CarouselItemProps) {
   const angleStep = 360 / total;
 
@@ -121,8 +121,8 @@ function CarouselItem({
         className={styles.carouselItemButton}
         onClick={() => {
           if (!isCarouselReady) return;
-          if (didPan.current) {
-            didPan.current = false;
+          if (didPanRef.current) {
+            didPanRef.current = false;
             return;
           }
 
@@ -206,7 +206,7 @@ export function ProjectBodyTemplateTwo({
     },
   );
 
-  const didPan = useRef(false);
+  const didPanRef = useRef(false);
 
   const dragRotation = useMotionValue(0);
   const dragStartRotation = useRef(0);
@@ -257,7 +257,7 @@ export function ProjectBodyTemplateTwo({
     if (!isCarouselReady) return;
 
     if (Math.abs(info.offset.x) > 6) {
-        didPan.current = true;
+        didPanRef.current = true;
     }
 
     dragRotation.set(
@@ -269,7 +269,7 @@ export function ProjectBodyTemplateTwo({
   function handlePanStart() {
     if (!isCarouselReady) return;
 
-    didPan.current = false;
+    didPanRef.current = false;
 
     dragStartRotation.current =
         -rotationStep * angleStep;
@@ -338,7 +338,7 @@ export function ProjectBodyTemplateTwo({
                   }
                   onSelect={selectImage}
                   onOpen={setExpandedIndex}
-                  didPan={didPan}
+                  didPanRef={didPanRef}
                 />
               ))}
             </motion.div>

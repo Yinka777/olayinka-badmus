@@ -1,5 +1,30 @@
 @import "tailwindcss";
 
+:root {
+  --font-body: var(--typeface-sans), sans-serif;
+
+  --font-display: var(--typeface-sans), sans-serif;
+
+  --font-identity: var(--typeface-sans), sans-serif;
+
+  --font-editorial: var(--typeface-serif), Georgia, serif;
+
+  --font-meta: var(--typeface-sans), sans-serif;
+
+  --font-navigation: var(--typeface-sans), sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
 .project-hero {
   width: 100%;
   padding: 1rem;
