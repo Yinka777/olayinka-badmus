@@ -10,7 +10,6 @@ import type {
 
 import type {
   MuseumFrame,
-  MuseumGalleryItem,
   MuseumSize,
 } from "@/features/projects/components/ProjectMuseumGallery";
 

@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { hasImageAsset } from "../utils/hasImageAsset";
 
 export const imageSlide = defineType({
   name: "imageSlide",
@@ -78,7 +79,7 @@ export const imageSlide = defineType({
 
           if (
             parent?.display === "diptych" &&
-            !value?.asset?._ref
+            !hasImageAsset(value)
           ) {
             return "A diptych requires a second image.";
           }

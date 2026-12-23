@@ -1,5 +1,42 @@
 import { defineQuery } from "next-sanity";
 
+export const PROJECT_METADATA_QUERY = defineQuery(`
+  *[
+    _type == "project" &&
+    slug.current == $slug
+  ][0] {
+    title,
+    description,
+
+    "image": select(
+      defined(thumbnail.asset->url) =>
+        thumbnail {
+          "src": asset->url,
+          "alt": coalesce(alt, "")
+        },
+
+      defined(heroImage.asset->url) =>
+        heroImage {
+          "src": asset->url,
+          "alt": coalesce(alt, "")
+        },
+
+      null
+    )
+  }
+`);
+
+export const SITEMAP_PROJECTS_QUERY = defineQuery(`
+  *[
+    _type == "project" &&
+    listed == true &&
+    defined(slug.current)
+  ] {
+    "slug": slug.current,
+    _updatedAt
+  }
+`);
+
 export const TEMPLATE_ONE_PROJECT_QUERY = defineQuery(`
   *[
     _type == "project" &&

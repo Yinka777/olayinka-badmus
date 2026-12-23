@@ -3,12 +3,47 @@ import { PortableText } from "@portabletext/react";
 import { getSiteSettings } from "@/sanity/lib/getSiteSettings";
 
 import styles from "./About.module.css";
+import { getPageMetadata } from "@/lib/metadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+
+import {
+  personStructuredData,
+} from "@/lib/structuredData";
+
+import { SITE_CONFIG } from "@/lib/siteConfig";
+
+export async function generateMetadata() {
+  return getPageMetadata({
+    title: "About",
+    path: "/about",
+    description:
+      "About the creative practice of Olayinka Badmus, his interests, philosophy and collaborations.",
+  });
+}
 
 export default async function AboutPage() {
   const settings = await getSiteSettings();
 
   return (
     <main className={styles.page}>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+
+          "@id": `${SITE_CONFIG.url}/about#profile`,
+
+          url: `${SITE_CONFIG.url}/about`,
+
+          mainEntity: {
+            ...personStructuredData,
+
+            ...(settings?.role && {
+              jobTitle: settings.role,
+            }),
+          },
+        }}
+      />
       <AboutSnakeGame />
 
       <div className={styles.content}>

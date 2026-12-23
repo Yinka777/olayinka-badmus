@@ -562,6 +562,8 @@ export function AboutSnakeGame() {
     }
 
     function resize() {
+      if (!container || !canvas) return;
+
       const rect =
         container.getBoundingClientRect();
 

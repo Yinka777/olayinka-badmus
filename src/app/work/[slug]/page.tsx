@@ -1,4 +1,14 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+
+import { client } from "@/sanity/lib/client";
+
+import { PROJECT_METADATA_QUERY } from
+  "@/sanity/lib/queries";
+
+import { getPageMetadata } from "@/lib/metadata";
+import { ProjectStructuredData } from
+  "@/components/seo/ProjectStructuredData";
 
 import {
   ProjectHeroTemplateOne,
@@ -19,11 +29,56 @@ import {
 import { getProject } from "@/sanity/lib/getProject";
 import { resolveGallery } from "@/sanity/lib/gallery";
 
+type ProjectMetadata = {
+  title: string;
+  description: string | null;
+
+  image: {
+    src: string;
+    alt: string;
+  } | null;
+};
+
 type ProjectPageProps = {
   params: Promise<{
     slug: string;
   }>;
 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+
+  const project =
+    await client.fetch<ProjectMetadata | null>(
+      PROJECT_METADATA_QUERY,
+      { slug }
+    );
+
+  if (!project) {
+    return {
+      title: "Project not found",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  return getPageMetadata({
+    title: project.title,
+
+    description:
+      project.description ?? undefined,
+
+    path: `/work/${slug}`,
+
+    image: project.image,
+  });
+}
 
 export default async function ProjectPage({
   params,
@@ -57,6 +112,12 @@ export default async function ProjectPage({
 
     return (
       <main>
+        <ProjectStructuredData
+          title={data.title}
+          slug={slug}
+          description={data.description}
+          image={data.heroImage?.src}
+        />
         <ProjectHeroTemplateOne
           title={data.title}
           year={data.year}
@@ -97,6 +158,16 @@ export default async function ProjectPage({
 
     return (
       <main>
+        <ProjectStructuredData
+          title={data.title}
+          slug={slug}
+          description={data.description}
+          image={
+            data.media.find(
+              (item) => item.type === "image"
+            )?.src
+          }
+        />
         <ProjectHeroTemplateTwo
           title={data.title}
           year={data.year}

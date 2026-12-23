@@ -4,6 +4,8 @@ import {
   defineArrayMember,
 } from "sanity";
 
+import { hasImageAsset } from "../utils/hasImageAsset";
+
 export const project = defineType({
   name: "project",
   title: "Project",
@@ -126,7 +128,7 @@ export const project = defineType({
 
       validation: (rule) =>
         rule.custom((value, context) =>
-          context.document?.listed && !value?.asset?._ref
+          context.document?.listed && !hasImageAsset(value)
             ? "Upload a project thumbnail."
             : true
         ),
@@ -151,7 +153,7 @@ export const project = defineType({
             return true;
           }
 
-          return value?.asset?._ref
+          return hasImageAsset(value)
             ? true
             : "Template One requires a hero image.";
         }),
