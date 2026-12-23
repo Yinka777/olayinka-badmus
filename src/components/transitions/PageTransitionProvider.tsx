@@ -68,8 +68,8 @@ function getTransitionType(
   const fromAbout = from === "/about";
   const toAbout = to === "/about";
 
-  const fromIndex = from === "/index";
-  const toIndex = to === "/index";
+  const fromIndex = from === "/archive";
+  const toIndex = to === "/archive";
 
   const fromProject = isProjectRoute(from);
   const toProject = isProjectRoute(to);
@@ -116,7 +116,7 @@ function getTransitionType(
   const utilityRoutes = [
     "/",
     "/about",
-    "/index",
+    "/archive",
   ];
 
   if (
@@ -329,11 +329,12 @@ export function PageTransitionProvider({
       };
     }
   }, [
-    pathname,
-    destination,
-    transition,
-    curtainPhase,
-    polygonPhase,
+      pathname,
+      destination,
+      transition,
+      curtainPhase,
+      polygonPhase,
+      expandPhase,
   ]);
 
   return (

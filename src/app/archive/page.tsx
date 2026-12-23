@@ -6,7 +6,7 @@ import { getPageMetadata } from "@/lib/metadata";
 export async function generateMetadata() {
   return getPageMetadata({
     title: "Index",
-    path: "/index",
+    path: "/archive",
     description:
       "An archive of selected projects and creative explorations by Olayinka Badmus.",
   });
