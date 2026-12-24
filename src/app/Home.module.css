@@ -1,0 +1,41 @@
+.layout {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.35fr) minmax(0, 1.65fr);
+  align-items: center;
+  width: 90vw;
+  margin-inline: auto;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    align-content: start;
+
+    width: 94vw;
+    gap: 1rem;
+
+    padding-top: 5.5rem;
+    padding-bottom: 1rem;
+
+    box-sizing: border-box;
+  }
+  
+  .identity {
+    max-width: 100%;
+    padding-inline: 2vw;
+  }
+
+  .name {
+    font-size: 1.5rem;
+  }
+
+  .role,
+  .location {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+  }
+}
