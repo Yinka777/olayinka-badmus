@@ -144,14 +144,21 @@
 
 .shape {
   position: absolute;
-
   inset: 5% 2%;
 
   overflow: hidden;
-
   background: #111111;
 
-  will-change: clip-path;
+  scale: 1;
+  transform-origin: center;
+
+  transition: scale 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+  will-change: clip-path, scale;
+}
+
+.shapeExpanded {
+  scale: 0.96;
 }
 
 .mediaLayer {
@@ -194,5 +201,63 @@
 @media (max-width: 900px) {
   .wrapper {
     height: 64svh;
+  }
+}
+
+@media (max-width: 700px) {
+  .wrapper {
+    height: clamp(18rem, 62svh, 36rem);
+    margin-bottom: 3rem;
+  }
+
+  .shape {
+    inset: 0;
+
+    transform-origin:
+      var(--origin-x)
+      var(--origin-y);
+
+    transition-duration: 0.85s;
+  }
+
+  .shapeExpanded {
+    scale: 0.45;
+  }
+
+  .subproject {
+    width: clamp(3.25rem, 15vw, 4.5rem);
+    z-index: 6;
+  }
+
+  .subprojectTitle {
+    font-size: 0.6rem;
+    padding: 0.3rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.mobileProjectLabel {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .projectLabel {
+    display: none;
+  }
+
+  .mobileProjectLabel {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: 0;
+
+    display: block;
+    width: 100%;
+
+    font-size: 0.85rem;
+    line-height: 1.2;
+    text-align: center;
+    text-transform: uppercase;
+
+    pointer-events: none;
   }
 }

@@ -4,6 +4,7 @@ import { getHomeProjects } from "@/features/home/data/getHomeProjects";
 import { getSiteSettings } from "@/sanity/lib/getSiteSettings";
 import { getPageMetadata } from "@/lib/metadata";
 import { JsonLd } from "@/components/seo/JsonLd";
+import styles from "./Home.module.css";
 
 import {
   personStructuredData,
@@ -31,16 +32,7 @@ export default async function HomePage() {
           ],
         }}
       />
-      <section
-        style={{
-          minHeight: "100svh",
-          display: "grid",
-          gridTemplateColumns: "minmax(14rem, 0.35fr) minmax(0, 1.65fr)",
-          alignItems: "center",
-          width: "90vw",
-          marginInline: "auto",
-        }}
-      >
+      <section className={styles.layout}>
         <HomeIdentity
           name={settings?.name ?? "Yinka Badmus"}
           role={

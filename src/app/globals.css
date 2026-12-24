@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --site-background: #9c9da4;
+  --site-foreground: #111111;
   --font-body: var(--typeface-sans), sans-serif;
 
   --font-display: var(--typeface-sans), sans-serif;
@@ -13,8 +15,16 @@
 
   --font-navigation: var(--typeface-sans), sans-serif;
 }
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--site-background);
+  color: var(--site-foreground);
+}
 
 body {
+  min-height: 100svh;
   font-family: var(--font-body);
 }
 

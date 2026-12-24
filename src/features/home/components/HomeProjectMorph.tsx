@@ -12,6 +12,7 @@ import type { HomeProject } from "../data/homeProjects";
 import styles from "./HomeProjectMorph.module.css";
 
 import { TransitionLink } from "@/components/transitions/TransitionLink";
+import type { CSSProperties } from "react";
 
 type HomeProjectMorphProps = {
   projects: HomeProject[];
@@ -122,11 +123,17 @@ export function HomeProjectMorph({
         }
       >
         <motion.div
-          className={styles.shape}
+          className={`${styles.shape} ${
+            isExpanded ? styles.shapeExpanded : ""
+          }`}
+          style={
+            {
+              "--origin-x": `${activeProject.connectionOrigin.x}%`,
+              "--origin-y": `${activeProject.connectionOrigin.y}%`,
+            } as CSSProperties
+          }
           animate={{
-            clipPath:
-              activeProject.shape,
-              scale: isExpanded ? 0.96 : 1,
+            clipPath: activeProject.shape,
           }}
           transition={{
             duration: MORPH_DURATION,
@@ -228,6 +235,10 @@ export function HomeProjectMorph({
         >
           {activeProject.title}
         </motion.div>
+
+        <span className={styles.mobileProjectLabel}>
+          {activeProject.title}
+        </span>
       </button>
 
       <AnimatePresence>
@@ -290,8 +301,8 @@ export function HomeProjectMorph({
                   key={subproject.href}
                   className={styles.subproject}
                   initial={{
-                    left: "50%",
-                    top: "50%",
+                    left: `${activeProject.connectionOrigin.x}%`,
+                    top: `${activeProject.connectionOrigin.y}%`,
                     scale: 0.3,
                     opacity: 0,
                     rotate: 0,
