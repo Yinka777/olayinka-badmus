@@ -6,14 +6,14 @@ import {
 
 import type {
   SanityDirectoryProject,
+  SiteSettings,
 } from "@/sanity/types";
 
 import {
-  homeProjects,
+  homeCategories,
   type HomeProject,
+  type HomeSubproject,
 } from "./homeProjects";
-
-import type { SiteSettings } from "@/sanity/types";
 
 export async function getHomeProjects(
   settings: SiteSettings | null = null,
@@ -29,48 +29,47 @@ export async function getHomeProjects(
       },
     );
 
-  const migratedHrefs = new Set(
-    projects.map((project) => project.href),
+  return homeCategories.flatMap(
+    (category): HomeProject[] => {
+      const subprojects: HomeSubproject[] = projects
+        .filter(
+          (project) =>
+            project.category === category.categoryKey,
+        )
+        .map((project) => ({
+          title: project.title,
+          href: project.href,
+          image: project.image,
+          position: project.position,
+          rotation: project.rotation,
+        }));
+
+      if (subprojects.length === 0) {
+        return [];
+      }
+
+      const featuredMedia =
+        settings?.featuredMedia?.find(
+          (entry) =>
+            entry.categoryKey === category.categoryKey,
+        )?.media;
+
+      const media: HomeProject["media"] =
+        featuredMedia?.src
+          ? featuredMedia
+          : {
+              type: "image",
+              src: subprojects[0].image.src,
+              alt: subprojects[0].image.alt,
+            };
+
+      return [
+        {
+          ...category,
+          media,
+          subprojects,
+        },
+      ];
+    },
   );
-
-  return homeProjects.map((category) => {
-    const featuredMedia =
-    settings?.featuredMedia.find(
-      (entry) =>
-        entry.categoryKey === category.categoryKey,
-    )?.media;
-
-    const sanitySubprojects = projects
-      .filter(
-        (project) =>
-          project.category === category.categoryKey,
-      )
-      .map((project) => ({
-        title: project.title,
-        href: project.href,
-        image: project.image,
-        position: project.position,
-        rotation: project.rotation,
-      }));
-
-    const legacySubprojects = (
-      category.subprojects ?? []
-    ).filter(
-      (project) =>
-        !migratedHrefs.has(project.href),
-    );
-
-    return {
-      ...category,
-
-      media: featuredMedia?.src
-        ? featuredMedia
-        : category.media,
-
-      subprojects: [
-        ...sanitySubprojects,
-        ...legacySubprojects,
-      ],
-    };
-  });
 }

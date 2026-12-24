@@ -10,6 +10,11 @@ import {
   personStructuredData,
   websiteStructuredData,
 } from "@/lib/structuredData";
+import type { Viewport } from "next";
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+};
 
 export async function generateMetadata() {
   return getPageMetadata({
@@ -21,7 +26,7 @@ export default async function HomePage() {
   const settings = await getSiteSettings();
   const projects = await getHomeProjects(settings);
   return (
-    <main>
+    <main data-page="home">
       <JsonLd
         data={{
           "@context": "https://schema.org",

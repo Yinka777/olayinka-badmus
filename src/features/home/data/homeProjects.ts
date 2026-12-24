@@ -45,6 +45,11 @@ export type HomeProject = {
   subprojects: HomeSubproject[];
 };
 
+export type HomeCategory = Omit<
+  HomeProject,
+  "media" | "subprojects"
+>;
+
 const SHAPES = {
   dart:
     "polygon(50% 60%, 94% 10%, 70% 84%, 8% 82%)",
@@ -59,16 +64,10 @@ const SHAPES = {
     "polygon(6% 45%, 94% 10%, 70% 84%, 6% 82%)",
 };
 
-export const homeProjects: HomeProject[] = [
+export const homeCategories: HomeCategory[] = [
   {
     categoryKey: "editorial-systems",
     title: "Editorial Systems",
-
-    media: {
-      type: "image",
-      src: "/images/home/editorial.jpg",
-      alt: "Editorial work",
-    },
 
     shape: SHAPES.dart,
 
@@ -83,35 +82,11 @@ export const homeProjects: HomeProject[] = [
     },
 
     holdDuration: 2500,
-
-    subprojects: [
-      {
-        title: "Poetry",
-        href: "/work/poetry",
-
-        image: {
-          src: "/images/home/poetry-thumb.png",
-          alt: "Poetry",
-        },
-
-        position: {
-          x: 44,
-          y: 3,
-        },
-
-        rotation: 4,
-      },
-    ]
   },
 
   {
     categoryKey: "motion-and-play",
     title: "Motion & Play",
-
-    media: {
-      type: "video",
-      src: "/videos/home/motion.mp4",
-    },
 
     shape: SHAPES.wedge,
 
@@ -126,68 +101,11 @@ export const homeProjects: HomeProject[] = [
     },
 
     holdDuration: 2000,
-
-    subprojects: [
-      {
-        title: "Furniture Design",
-        href: "/work/furniture-design",
-
-        image: {
-          src: "/images/home/sobremesa-thumb.jpg",
-          alt: "Furniture Design",
-        },
-
-        position: {
-          x: -24,
-          y: -32,
-        },
-
-        rotation: 2,
-      },
-      {
-        title: "Paintings",
-        href: "/work/paintings",
-
-        image: {
-          src: "/images/home/paintings-thumb.jpg",
-          alt: "Paintings",
-        },
-
-        position: {
-          x: 24,
-          y: -42,
-        },
-
-        rotation: -3,
-      },
-      {
-        title: "Products",
-        href: "/work/products",
-
-        image: {
-          src: "/images/home/products-thumb.jpg",
-          alt: "Products",
-        },
-
-        position: {
-          x: 45,
-          y: 50,
-        },
-
-        rotation: 4,
-      },
-    ]
   },
 
   {
     categoryKey: "brand-and-identity",
     title: "Brand & Identity",
-
-    media: {
-      type: "image",
-      src: "/images/home/brand.jpg",
-      alt: "Brand and identity work",
-    },
 
     shape: SHAPES.concave,
 
@@ -197,57 +115,16 @@ export const homeProjects: HomeProject[] = [
     },
 
     connectionOrigin: {
-      x: 40,
-      y: 45,
+      x: 45,
+      y: 40,
     },
 
     holdDuration: 2200,
-
-    subprojects: [
-      {
-        title: "Poster Design",
-        href: "/work/poster-design",
-
-        image: {
-          src: "/images/home/posters-thumb.png",
-          alt: "Poster Design",
-        },
-
-        position: {
-          x: 14,
-          y: 48,
-        },
-
-        rotation: -1,
-      },
-      {
-        title: "Art Direction & Production Design",
-        href: "/work/art-direction",
-
-        image: {
-          src: "/images/home/artdirection-thumb.jpg",
-          alt: "Art Direction & Production Design",
-        },
-
-        position: {
-          x: 14,
-          y: -37,
-        },
-
-        rotation: 6,
-      },
-    ]
   },
 
   {
     categoryKey: "spatial-experiences",
     title: "Spatial Experiences",
-
-    media: {
-      type: "image",
-      src: "/images/home/spatial.jpg",
-      alt: "Spatial design work",
-    },
 
     shape: SHAPES.convex,
 
@@ -262,40 +139,5 @@ export const homeProjects: HomeProject[] = [
     },
 
     holdDuration: 2800,
-
-    subprojects: [
-      {
-        title: "Gallery Installations",
-        href: "/work/galleries",
-
-        image: {
-          src: "/images/home/galleries-thumb.png",
-          alt: "Gallery Installations",
-        },
-
-        position: {
-          x: 12,
-          y: -45,
-        },
-
-        rotation: 0,
-      },
-      {
-        title: "Community Events",
-        href: "/work/events",
-
-        image: {
-          src: "/images/home/events-thumb.jpg",
-          alt: "Community Events",
-        },
-
-        position: {
-          x: -34,
-          y: 37,
-        },
-
-        rotation: -3,
-      },
-    ]
   },
 ];
