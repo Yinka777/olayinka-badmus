@@ -4,22 +4,7 @@
   z-index: 0;
 
   overflow: hidden;
-
   pointer-events: none;
-}
-
-.gamePlaying {
-  pointer-events: auto;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .gamePlaying {
-    /*
-     * While playing, swipes belong to Snake,
-     * not page scrolling.
-     */
-    touch-action: none;
-  }
 }
 
 .canvas {
@@ -40,4 +25,19 @@
   letter-spacing: 0.08em;
 
   opacity: 0.5;
+}
+
+.startButton {
+  pointer-events: auto;
+
+  padding: 0;
+  border: 0;
+  background: transparent;
+
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+
+  cursor: pointer;
 }
