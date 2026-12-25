@@ -27,6 +27,11 @@ const INITIAL_LENGTH = 5;
 
 const TOUCH_QUERY = "(hover: none), (pointer: coarse)";
 
+const DOUBLE_TAP_DELAY = 300;
+const DOUBLE_TAP_DISTANCE = 36;
+const TAP_THRESHOLD = 12;
+const SWIPE_THRESHOLD = 20;
+
 /* -----------------------------
    TOUCH DEVICE DETECTION
 ------------------------------ */
@@ -439,112 +444,163 @@ export function AboutSnakeGame() {
     ]);
 
   /* -----------------------------
-      POINTER HANDLER FUNCTIONS
+    TOUCH CONTROLS
   ------------------------------ */
 
-  function handlePointerDown(
-    event: React.PointerEvent,
-  ) {
-    if (
-      !isTouchDevice ||
-      statusRef.current !== "playing"
-    ) {
-      return;
+  useEffect(() => {
+    const page = containerRef.current?.closest("main");
+
+    if (!page) return;
+
+    let touchStart: {
+      x: number;
+      y: number;
+      time: number;
+      pointerId: number;
+    } | null = null;
+
+    let lastTap: {
+      x: number;
+      y: number;
+      time: number;
+    } | null = null;
+
+    function isInteractive(target: EventTarget | null) {
+      if (!(target instanceof Element)) {
+        return false;
+      }
+
+      // Allow gestures on the game's own start button.
+      if (target.closest("[data-snake-start]")) {
+        return false;
+      }
+
+      return Boolean(
+        target.closest(
+          'a, button, input, textarea, select, label, [role="button"], [contenteditable="true"]',
+        ),
+      );
     }
 
-    touchStartRef.current = {
-      x: event.clientX,
-      y: event.clientY,
+    function handlePointerDown(event: PointerEvent) {
+      if (event.pointerType !== "touch") return;
+
+      if (!event.isPrimary || isInteractive(event.target)) {
+        touchStart = null;
+        lastTap = null;
+        return;
+      }
+
+      touchStart = {
+        x: event.clientX,
+        y: event.clientY,
+        time: performance.now(),
+        pointerId: event.pointerId,
+      };
+    }
+
+    function handlePointerUp(event: PointerEvent) {
+      if (event.pointerType !== "touch") return;
+
+      if (
+        !touchStart ||
+        touchStart.pointerId !== event.pointerId
+      ) {
+        return;
+      }
+
+      const start = touchStart;
+      touchStart = null;
+
+      if (isInteractive(event.target)) {
+        lastTap = null;
+        return;
+      }
+
+      const now = performance.now();
+
+      const deltaX = event.clientX - start.x;
+      const deltaY = event.clientY - start.y;
+
+      const distance = Math.hypot(deltaX, deltaY);
+
+      /*
+      * IDLE / GAME OVER — DOUBLE TAP
+      */
+
+      if (statusRef.current !== "playing") {
+        if (
+          distance > TAP_THRESHOLD ||
+          now - start.time > DOUBLE_TAP_DELAY
+        ) {
+          lastTap = null;
+          return;
+        }
+
+        const isDoubleTap =
+          lastTap !== null &&
+          now - lastTap.time <= DOUBLE_TAP_DELAY &&
+          Math.hypot(
+            event.clientX - lastTap.x,
+            event.clientY - lastTap.y,
+          ) <= DOUBLE_TAP_DISTANCE;
+
+        if (isDoubleTap) {
+          lastTap = null;
+          startGame();
+          return;
+        }
+
+        lastTap = {
+          x: event.clientX,
+          y: event.clientY,
+          time: now,
+        };
+
+        return;
+      }
+
+      /*
+      * PLAYING — DIRECTIONAL SWIPES
+      */
+
+      lastTap = null;
+
+      if (distance < SWIPE_THRESHOLD) return;
+
+      const current = directionRef.current;
+
+      const nextDirection =
+        Math.abs(deltaX) > Math.abs(deltaY)
+          ? { x: deltaX > 0 ? 1 : -1, y: 0 }
+          : { x: 0, y: deltaY > 0 ? 1 : -1 };
+
+      // Prevent reversing directly into the snake.
+      if (
+        nextDirection.x === -current.x &&
+        nextDirection.y === -current.y
+      ) {
+        return;
+      }
+
+      nextDirectionRef.current = nextDirection;
+    }
+
+    function handlePointerCancel() {
+      touchStart = null;
+      lastTap = null;
+    }
+
+    page.addEventListener("pointerdown", handlePointerDown);
+    page.addEventListener("pointerup", handlePointerUp);
+    page.addEventListener("pointercancel", handlePointerCancel);
+
+    return () => {
+      page.removeEventListener("pointerdown", handlePointerDown);
+      page.removeEventListener("pointerup", handlePointerUp);
+      page.removeEventListener("pointercancel", handlePointerCancel);
     };
-  }
-
-  function handlePointerUp(
-    event: React.PointerEvent,
-  ) {
-    if (
-      !isTouchDevice ||
-      statusRef.current !== "playing" ||
-      !touchStartRef.current
-    ) {
-      return;
-    }
-
-    const deltaX =
-      event.clientX -
-      touchStartRef.current.x;
-
-    const deltaY =
-      event.clientY -
-      touchStartRef.current.y;
-
-    touchStartRef.current = null;
-
-    /*
-    * Ignore accidental tiny movements.
-    */
-    const SWIPE_THRESHOLD = 20;
-
-    if (
-      Math.abs(deltaX) <
-        SWIPE_THRESHOLD &&
-      Math.abs(deltaY) <
-        SWIPE_THRESHOLD
-    ) {
-      return;
-    }
-
-    const current =
-      directionRef.current;
-
-    /*
-    * Horizontal swipe
-    */
-    if (
-      Math.abs(deltaX) >
-      Math.abs(deltaY)
-    ) {
-      if (
-        deltaX > 0 &&
-        current.x !== -1
-      ) {
-        nextDirectionRef.current = {
-          x: 1,
-          y: 0,
-        };
-      } else if (
-        deltaX < 0 &&
-        current.x !== 1
-      ) {
-        nextDirectionRef.current = {
-          x: -1,
-          y: 0,
-        };
-      }
-    }
-
-    /*
-    * Vertical swipe
-    */
-    else {
-      if (
-        deltaY > 0 &&
-        current.y !== -1
-      ) {
-        nextDirectionRef.current = {
-          x: 0,
-          y: 1,
-        };
-      } else if (
-        deltaY < 0 &&
-        current.y !== 1
-      ) {
-        nextDirectionRef.current = {
-          x: 0,
-          y: -1,
-        };
-      }
-    }
-  }
+  }, [startGame]);
 
   /* -----------------------------
      RESIZE CANVAS
@@ -754,44 +810,34 @@ export function AboutSnakeGame() {
   return (
     <div
       ref={containerRef}
-      className={`${styles.game} ${
-        status === "playing"
-          ? styles.gamePlaying
-          : ""
-      }`}
-      onPointerDown={handlePointerDown}
-      onPointerUp={handlePointerUp}
-      aria-hidden="true"
+      className={styles.game}
+      data-snake-playing={status === "playing"}
     >
       <canvas
         ref={canvasRef}
         className={styles.canvas}
+        aria-hidden="true"
       />
 
-      <div
-        className={styles.gameStatus}
-      >
-        {status === "idle" && (
+      <div className={styles.gameStatus}>
+        {status !== "playing" && (
           <button
             type="button"
             className={styles.startButton}
-            onClick={startGame}
+            data-snake-start
+            onClick={(event) => {
+              if (!isTouchDevice || event.detail === 0) {
+                startGame();
+              }
+            }}
           >
-            {isTouchDevice
-              ? "Tap to play"
-              : "Space to play. Arrow keys/WASD to move"}
-          </button>
-        )}
-
-        {status === "gameover" && (
-          <button
-            type="button"
-            className={styles.startButton}
-            onClick={startGame}
-          >
-            {isTouchDevice
-              ? "Game over — tap to restart"
-              : "Game over — space to restart"}
+            {status === "idle"
+              ? isTouchDevice
+                ? "Double tap to play. Swipe to move"
+                : "Space to play. Arrow keys/WASD to move"
+              : isTouchDevice
+                ? "Game over — double tap to restart"
+                : "Game over — space to restart"}
           </button>
         )}
       </div>

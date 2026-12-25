@@ -4,10 +4,6 @@
   --site-background: #9c9da4;
   --site-foreground: #111111;
 
-  html:has(main[data-page="home"]) {
-    --site-background: #ffffff;
-  }
-
   --font-body: var(--typeface-sans), sans-serif;
 
   --font-display: var(--typeface-sans), sans-serif;
@@ -20,6 +16,11 @@
 
   --font-navigation: var(--typeface-sans), sans-serif;
 }
+
+html:has(main[data-page="home"]) {
+  --site-background: #ffffff;
+}
+
 html,
 body {
   margin: 0;
